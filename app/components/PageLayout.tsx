@@ -26,7 +26,7 @@ import {
   useIsHomePath,
 } from '~/lib/utils';
 import {useIsHydrated} from '~/hooks/useIsHydrated';
-import {VelaeWordmark} from '~/components/VelaeLogo';
+import {VelaeWordmarkStacked} from '~/components/VelaeLogo';
 import type {RootLoader} from '~/root';
 
 type LayoutProps = {
@@ -219,7 +219,7 @@ function MobileHeader({
         to="/"
         aria-label="VELAÉ Bangkok — home"
       >
-        <VelaeWordmark className="h-4" />
+        <VelaeWordmarkStacked className="h-9 sm:h-11" />
       </Link>
 
       <div className="flex items-center justify-end w-full gap-4">
@@ -250,11 +250,11 @@ function DesktopHeader({
           : 'bg-contrast/80 text-primary'
       } ${
         !isHome && y > 50 && ' shadow-lightHeader'
-      } hidden h-nav lg:flex items-center sticky transition duration-300 backdrop-blur-lg z-40 top-0 justify-between w-full leading-none gap-8 px-12 py-8`}
+      } hidden h-nav lg:flex items-center sticky transition duration-300 backdrop-blur-lg z-40 top-0 justify-between w-full leading-none gap-8 px-12 py-4`}
     >
       <div className="flex gap-12">
         <Link to="/" prefetch="intent" aria-label="VELAÉ Bangkok — home">
-          <VelaeWordmark className="h-4" />
+          <VelaeWordmarkStacked className="h-14" />
         </Link>
         <nav className="flex gap-8">
           {/* Top level menu items */}
