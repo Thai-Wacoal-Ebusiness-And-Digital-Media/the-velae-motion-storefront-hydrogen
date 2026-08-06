@@ -202,15 +202,13 @@ export default function App() {
   );
 }
 
-export function ErrorBoundary({error}: {error: Error}) {
+export function ErrorBoundary() {
   const routeError = useRouteError();
   const isRouteError = isRouteErrorResponse(routeError);
 
-  let title = 'Error';
   let pageType = 'page';
 
   if (isRouteError) {
-    title = 'Not found';
     if (routeError.status === 404) pageType = routeError.data || pageType;
   }
 
@@ -227,7 +225,9 @@ export function ErrorBoundary({error}: {error: Error}) {
           )}
         </>
       ) : (
-        <GenericError error={error instanceof Error ? error : undefined} />
+        <GenericError
+          error={routeError instanceof Error ? routeError : undefined}
+        />
       )}
     </Layout>
   );

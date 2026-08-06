@@ -1,21 +1,15 @@
-import {Button} from './Button';
+import {ErrorPage} from './ErrorPage';
 import {FeaturedSection} from './FeaturedSection';
-import {PageHeader, Text} from './Text';
 
 export function NotFound({type = 'page'}: {type?: string}) {
-  const heading = `We’ve lost this ${type}`;
-  const description = `We couldn’t find the ${type} you’re looking for. Try checking the URL or heading back to the home page.`;
-
   return (
     <>
-      <PageHeader heading={heading}>
-        <Text width="narrow" as="p">
-          {description}
-        </Text>
-        <Button width="auto" variant="secondary" to={'/'}>
-          Take me to the home page
-        </Button>
-      </PageHeader>
+      <ErrorPage
+        code="404"
+        eyebrow={`${type} not found`}
+        heading={`We’ve lost this ${type}.`}
+        description={`We couldn’t find the ${type} you’re looking for. It may have moved, or the link may be out of date.`}
+      />
       <FeaturedSection />
     </>
   );
