@@ -26,6 +26,7 @@ import {
   useIsHomePath,
 } from '~/lib/utils';
 import {useIsHydrated} from '~/hooks/useIsHydrated';
+import {VelaeWordmark} from '~/components/VelaeLogo';
 import type {RootLoader} from '~/root';
 
 type LayoutProps = {
@@ -49,7 +50,7 @@ export function PageLayout({children, layout}: LayoutProps) {
         </div>
         <CartDrawer />
         {!isHome && headerMenu && layout?.shop.name && (
-          <Header title={layout.shop.name} menu={headerMenu} />
+          <Header menu={headerMenu} />
         )}
         <main role="main" id="mainContent" className="flex-grow">
           {children}
@@ -60,7 +61,7 @@ export function PageLayout({children, layout}: LayoutProps) {
   );
 }
 
-function Header({title, menu}: {title: string; menu?: EnhancedMenu}) {
+function Header({menu}: {menu?: EnhancedMenu}) {
   const isHome = useIsHomePath();
   const {openCart} = useCartUI();
 
@@ -75,18 +76,8 @@ function Header({title, menu}: {title: string; menu?: EnhancedMenu}) {
       {menu && (
         <MenuDrawer isOpen={isMenuOpen} onClose={closeMenu} menu={menu} />
       )}
-      <DesktopHeader
-        isHome={isHome}
-        title={title}
-        menu={menu}
-        openCart={openCart}
-      />
-      <MobileHeader
-        isHome={isHome}
-        title={title}
-        openCart={openCart}
-        openMenu={openMenu}
-      />
+      <DesktopHeader isHome={isHome} menu={menu} openCart={openCart} />
+      <MobileHeader isHome={isHome} openCart={openCart} openMenu={openMenu} />
     </>
   );
 }
@@ -170,12 +161,10 @@ function MenuMobileNav({
 }
 
 function MobileHeader({
-  title,
   isHome,
   openCart,
   openMenu,
 }: {
-  title: string;
   isHome: boolean;
   openCart: () => void;
   openMenu: () => void;
@@ -228,13 +217,9 @@ function MobileHeader({
       <Link
         className="flex items-center self-stretch leading-[3rem] md:leading-[4rem] justify-center flex-grow w-full h-full"
         to="/"
+        aria-label="VELAÉ Bangkok — home"
       >
-        <Heading
-          className="font-bold text-center leading-none"
-          as={isHome ? 'h1' : 'h2'}
-        >
-          {title}
-        </Heading>
+        <VelaeWordmark className="h-4" />
       </Link>
 
       <div className="flex items-center justify-end w-full gap-4">
@@ -249,12 +234,10 @@ function DesktopHeader({
   isHome,
   menu,
   openCart,
-  title,
 }: {
   isHome: boolean;
   openCart: () => void;
   menu?: EnhancedMenu;
-  title: string;
 }) {
   const params = useParams();
   const {y} = useWindowScroll();
@@ -270,8 +253,8 @@ function DesktopHeader({
       } hidden h-nav lg:flex items-center sticky transition duration-300 backdrop-blur-lg z-40 top-0 justify-between w-full leading-none gap-8 px-12 py-8`}
     >
       <div className="flex gap-12">
-        <Link className="font-bold" to="/" prefetch="intent">
-          {title}
+        <Link to="/" prefetch="intent" aria-label="VELAÉ Bangkok — home">
+          <VelaeWordmark className="h-4" />
         </Link>
         <nav className="flex gap-8">
           {/* Top level menu items */}
@@ -428,8 +411,7 @@ function Footer({menu}: {menu?: EnhancedMenu}) {
       <div
         className={`self-end pt-8 opacity-50 md:col-span-2 lg:col-span-${itemsCount}`}
       >
-        &copy; {new Date().getFullYear()} / Shopify, Inc. Hydrogen is an MIT
-        Licensed Open Source project.
+        &copy; {new Date().getFullYear()} VELAÉ Bangkok. All rights reserved.
       </div>
     </Section>
   );

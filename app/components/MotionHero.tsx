@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import BoomerangVideoBg from './BoomerangVideoBg';
 import {Link, Await, useRouteLoaderData} from '@remix-run/react';
 import {useCartUI} from '~/context/CartUIContext';
+import {VelaeWordmark} from '~/components/VelaeLogo';
 import type {RootLoader} from '~/root';
 
 gsap.registerPlugin(useGSAP);
@@ -103,12 +104,8 @@ export function MotionHero() {
 
       <nav className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 sm:px-6 md:px-10 py-4 sm:py-6">
         <div className="flex items-center gap-2 text-[#F7F4EF]">
-          <Link
-            to="/"
-            className="text-lg sm:text-xl md:text-2xl tracking-tight"
-            style={{fontFamily: '"Fraunces", serif', fontWeight: 380}}
-          >
-            The Velae
+          <Link to="/" aria-label="VELAÉ Bangkok — home">
+            <VelaeWordmark className="h-5 sm:h-6 md:h-7 w-auto" />
           </Link>
         </div>
 

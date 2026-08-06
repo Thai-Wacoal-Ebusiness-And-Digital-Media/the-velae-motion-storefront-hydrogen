@@ -31,9 +31,12 @@ function root({
 }): SeoConfig {
   return {
     title: shop?.name,
-    titleTemplate: '%s | Hydrogen Demo Store',
-    description: truncate(shop?.description ?? ''),
-    handle: '@shopify',
+    titleTemplate: '%s | VELAÉ Bangkok',
+    description: truncate(
+      shop?.description ??
+        'VELAÉ Bangkok — soap, fragrance & clothing crafted with warmth, made in Thailand.',
+    ),
+    media: new URL('/assets/og-image.jpg', url).toString(),
     url,
     robots: {
       noIndex: false,
@@ -44,13 +47,6 @@ function root({
       '@type': 'Organization',
       name: shop.name,
       logo: shop.brand?.logo?.image?.url,
-      sameAs: [
-        'https://twitter.com/shopify',
-        'https://facebook.com/shopify',
-        'https://instagram.com/shopify',
-        'https://youtube.com/shopify',
-        'https://tiktok.com/@shopify',
-      ],
       url,
       potentialAction: {
         '@type': 'SearchAction',
@@ -64,8 +60,9 @@ function root({
 function home({url}: {url: Request['url']}): SeoConfig {
   return {
     title: 'Home',
-    titleTemplate: '%s | Hydrogen Demo Store',
-    description: 'The best place to buy snowboarding products',
+    titleTemplate: '%s | VELAÉ Bangkok',
+    description:
+      'VELAÉ Bangkok — soap, fragrance & clothing crafted with warmth, made in Thailand.',
     url,
     robots: {
       noIndex: false,

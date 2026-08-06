@@ -88,6 +88,9 @@ export const links: LinksFunction = () => {
       href: 'https://fonts.bunny.net/css?family=fraunces:380,400,500|hanken-grotesk:300,400,500,600&display=swap',
     },
     {rel: 'icon', type: 'image/svg+xml', href: favicon},
+    {rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png'},
+    {rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16.png'},
+    {rel: 'apple-touch-icon', href: '/apple-touch-icon.png'},
   ];
 };
 
