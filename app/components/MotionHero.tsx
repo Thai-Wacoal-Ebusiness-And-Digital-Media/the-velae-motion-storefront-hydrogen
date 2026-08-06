@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import BoomerangVideoBg from './BoomerangVideoBg';
 import {Link, Await, useRouteLoaderData} from '@remix-run/react';
 import {useCartUI} from '~/context/CartUIContext';
-import {VelaeWordmark} from '~/components/VelaeLogo';
+import {VelaeWordmarkStacked} from '~/components/VelaeLogo';
 import type {RootLoader} from '~/root';
 
 gsap.registerPlugin(useGSAP);
@@ -105,7 +105,7 @@ export function MotionHero() {
       <nav className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 sm:px-6 md:px-10 py-4 sm:py-6">
         <div className="flex items-center gap-2 text-[#F7F4EF]">
           <Link to="/" aria-label="VELAÉ Bangkok — home">
-            <VelaeWordmark className="h-5 sm:h-6 md:h-7 w-auto" />
+            <VelaeWordmarkStacked className="h-9 sm:h-11 md:h-14 w-auto" />
           </Link>
         </div>
 
@@ -243,9 +243,9 @@ export function MotionHero() {
       </div>
 
       {/* Hero copy */}
-      <div className="relative z-10 flex flex-col items-center text-center pt-24 sm:pt-28 md:pt-32 px-4 sm:px-6">
+      <div className="absolute left-4 right-4 sm:right-auto sm:left-6 md:left-10 top-1/2 -translate-y-1/2 z-10 flex flex-col items-start text-left max-w-md md:max-w-lg">
         <h1
-          className="hero-headline leading-[0.95] text-[#F7F4EF] text-[2rem] sm:text-4xl md:text-5xl lg:text-[4.75rem] xl:text-[5.25rem] max-w-5xl"
+          className="hero-headline leading-[0.95] text-[#F7F4EF] text-[2rem] sm:text-4xl md:text-5xl lg:text-6xl"
           style={{
             fontFamily: '"Fraunces", serif',
             fontWeight: 380,
@@ -258,7 +258,7 @@ export function MotionHero() {
             <br className="hidden sm:block" /> small detail
           </span>
         </h1>
-        <p className="hero-subhead mt-6 sm:mt-8 text-[#F7F4EF]/80 text-sm sm:text-base md:text-lg leading-relaxed max-w-md px-2">
+        <p className="hero-subhead mt-6 sm:mt-8 text-[#F7F4EF]/80 text-sm sm:text-base md:text-lg leading-relaxed max-w-md">
           Soap, fragrance & clothing — crafted with care in Thailand, made to be
           part of your everyday ritual.
         </p>
