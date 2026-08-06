@@ -14,7 +14,6 @@ import {VelaeEditorialSplit} from '~/components/VelaeEditorialSplit';
 import {VelaeBrandStory} from '~/components/VelaeBrandStory';
 import {VelaePillars} from '~/components/VelaePillars';
 import {VelaeLookbook} from '~/components/VelaeLookbook';
-import {VelaeMarquee} from '~/components/VelaeMarquee';
 import {VelaeNewsletter} from '~/components/VelaeNewsletter';
 import {Reveal} from '~/components/Reveal';
 import {FeaturedCollections} from '~/components/FeaturedCollections';
@@ -185,7 +184,6 @@ export default function Homepage() {
       <Reveal>
         <VelaeBrandStory />
       </Reveal>
-      <VelaeMarquee />
 
       <Reveal>
         <VelaeEditorialSplit

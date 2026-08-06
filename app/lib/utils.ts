@@ -119,6 +119,16 @@ function resolveToFromType(
     case type === 'FRONTPAGE':
       return '/';
 
+    /*
+      Menu items created as plain links (rather than picked from a resource)
+      come back as HTTP with the full storefront pathname, e.g.
+      `/collections/fragrance`. That path is already correct for this app, so
+      keep it — falling through to the default branch would discard everything
+      but the last segment and produce a dead `/fragrance` link.
+    */
+    case type === 'HTTP':
+      return pathname.replace(/\/$/, '') || '/';
+
     case type === 'ARTICLE': {
       const blogHandle = pathParts.pop();
       return routePrefix.BLOG

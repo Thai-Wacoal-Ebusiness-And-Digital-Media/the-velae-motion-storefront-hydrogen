@@ -45,26 +45,6 @@
   }
 }
 
-@keyframes velae-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.velae-marquee-track {
-  animation: velae-marquee 30s linear infinite;
-  width: max-content;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .velae-marquee-track {
-    animation: none;
-  }
-}
-
 shop-pay-button {
   width: 100%;
   height: 3rem;

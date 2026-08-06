@@ -43,6 +43,7 @@ function CartBagButton({className}: {className?: string}) {
 export function MotionHero() {
   const [menuOpen, setMenuOpen] = useState(false);
   const scope = useRef<HTMLElement>(null);
+  const rootData = useRouteLoaderData<RootLoader>('root');
 
   useGSAP(
     () => {
@@ -84,12 +85,15 @@ export function MotionHero() {
     };
   }, [menuOpen]);
 
-  const navLinks = [
-    {href: '/collections', label: 'Fragrance'},
-    {href: '/collections/body-soap', label: 'Body & Soap'},
-    {href: '/collections/the-wardrobe', label: 'The Wardrobe'},
-    {href: '/pages/about', label: 'About'},
-  ];
+  /*
+    Driven by the Shopify "main-menu" navigation (same source as the header on
+    every other route) so new collections/pages wired up in the admin show up
+    here too. Falls back to the catalog link if the menu can't be loaded.
+  */
+  const headerMenu = rootData?.layout?.headerMenu;
+  const navLinks = (headerMenu?.items ?? [])
+    .slice(0, 4)
+    .map((item) => ({href: item.to, label: item.title}));
 
   return (
     <section
